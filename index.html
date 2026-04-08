@@ -16,7 +16,7 @@
     <!-- Montserrat and Lato Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- CSS Links -->
     <link rel="stylesheet" href="style.css">
@@ -33,12 +33,12 @@
       "image": "images/hero.png",
       "@id": "",
       "url": "http://yourdomain.com",
-      "telephone": "+91 98765 43210",
+      "telephone": "+91 85310 07766",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Avinashi Road",
+        "streetAddress": "Next to Lakshmi Mills, Avinashi Road",
         "addressLocality": "Coimbatore",
-        "postalCode": "641001",
+        "postalCode": "641037",
         "addressCountry": "IN"
       },
       "geo": {
@@ -65,8 +65,21 @@
       ]
     }
     </script>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Replace with your Actual Public Key from EmailJS
+            emailjs.init("YOUR_PUBLIC_KEY");
+        })();
+    </script>
 </head>
 <body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress-container">
+        <div id="scroll-progress"></div>
+    </div>
 
     <!-- Header -->
     <header id="header">
@@ -74,17 +87,17 @@
             <div class="logo">
                 <a href="#home" class="logo-link">
                     <div class="logo-container">
-                        <img src="images/logo.png" alt="Wrap God PPF Coimbatore Logo" class="logo-img">
+                        <img src="images/logo_final.png" alt="Wrap God PPF Coimbatore Logo" class="logo-img">
                         <span class="tagline">Invisible Protection. Unmatched Perfection.</span>
                     </div>
                 </a>
             </div>
             <nav id="nav">
                 <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="contact.html">Contact Us</a></li>
+                    <li style="--i: 0;"><a href="#home">Home</a></li>
+                    <li style="--i: 1;"><a href="#about">About Us</a></li>
+                    <li style="--i: 2;"><a href="#services">Services</a></li>
+                    <li style="--i: 3;"><a href="contact.html">Contact Us</a></li>
                 </ul>
             </nav>
             <div class="header-cta">
@@ -107,7 +120,7 @@
             <p class="fade-in">Protect Your Car with Premium PPF Coating. Maintaining that showroom shine has never been easier.</p>
             <div class="hero-btns fade-in">
                 <a href="#contact" class="btn btn-primary">Book Now</a>
-                <a href="tel:+919876543210" class="btn btn-outline">Call Now</a>
+                <a href="tel:+918531007766" class="btn btn-outline">Call Now</a>
             </div>
         </div>
     </section>
@@ -116,8 +129,8 @@
     <section id="about" class="about section">
         <div class="container">
             <div class="grid grid-2">
-                <div class="about-image slide-in-left">
-                    <img src="images/ppf-detail-1.png" alt="Wrap God PPF Professional Installation" loading="lazy">
+                <div class="about-image parallax-container">
+                    <img src="images/ppf-detail-1.png" alt="Wrap God PPF Professional Installation" class="parallax-img" loading="lazy">
                 </div>
                 <div class="about-text slide-in-right">
                     <h2 class="section-title">Engineered by Professionals. Built for Perfection.</h2>
@@ -135,9 +148,9 @@
     <section id="services" class="services section bg-dark">
         <div class="container">
             <h2 class="section-title text-center">Wrap God Product Series</h2>
-            <div class="grid grid-2">
+            <div class="grid grid-4 product-series">
                 <!-- AURA Series -->
-                <div class="service-card series-card fade-in" data-series="aura">
+                <div class="series-card glass-card fade-in" data-series="aura">
                     <div class="card-image">
                         <img src="images/ppf-detail-2.png" alt="AURA Series 5-Year Protection" loading="lazy">
                         <div class="series-badge">5-YEAR</div>
@@ -156,9 +169,9 @@
                     </div>
                 </div>
                 <!-- CENTURION Series -->
-                <div class="service-card series-card fade-in" data-series="centurion">
+                <div class="series-card glass-card fade-in" data-series="centurion">
                     <div class="card-image">
-                        <img src="images/ceramic-coating.png" alt="CENTURION Series 8-Year Protection" loading="lazy">
+                        <img src="images/ppf-detail-1.png" alt="CENTURION Series 8-Year Protection" loading="lazy">
                         <div class="series-badge">8-YEAR</div>
                     </div>
                     <div class="card-content">
@@ -175,9 +188,9 @@
                     </div>
                 </div>
                 <!-- DEMIGOD Series -->
-                <div class="service-card series-card fade-in" data-series="demigod">
+                <div class="series-card glass-card fade-in" data-series="demigod">
                     <div class="card-image">
-                        <img src="images/hero.png" alt="DEMIGOD Series 10-Year Protection" loading="lazy">
+                        <img src="images/ppf-detail-1.png" alt="DEMIGOD Series 10-Year Protection" loading="lazy">
                         <div class="series-badge">10-YEAR</div>
                     </div>
                     <div class="card-content">
@@ -194,10 +207,10 @@
                     </div>
                 </div>
                 <!-- IMMORTAL Series -->
-                <div class="service-card series-card fade-in" data-series="immortal">
+                <div class="series-card glass-card fade-in highlighted-card" data-series="immortal">
                     <div class="card-image">
                         <img src="images/ppf-detail-1.png" alt="IMMORTAL Series Lifetime Protection" loading="lazy">
-                        <div class="series-badge">LIFETIME</div>
+                        <div class="series-badge badge-ultimate">LIFETIME</div>
                     </div>
                     <div class="card-content">
                         <span class="vibe">The Vibe: The ultimate, everlasting armor.</span>
@@ -403,34 +416,40 @@
                     <h2 class="section-title">Get a Free Quote</h2>
                     <p>Ready to protect your pride and joy? Contact us today for a personalized car protection estimate.</p>
                     <div class="contact-methods">
-                        <div class="method">
+                        <a href="tel:+918531007766" class="method">
                             <i class="fas fa-phone"></i>
                             <div>
                                 <h5>Call Us</h5>
-                                <p>+91 98765 43210</p>
+                                <p>+91 85310 07766</p>
                             </div>
-                        </div>
-                        <div class="method">
+                        </a>
+                        <a href="https://wa.me/918531007766" class="method" target="_blank">
                             <i class="fab fa-whatsapp"></i>
                             <div>
                                 <h5>WhatsApp</h5>
                                 <p>Chat with an expert</p>
                             </div>
-                        </div>
+                        </a>
                         <div class="method">
                             <i class="fas fa-map-marker-alt"></i>
                             <div>
                                 <h5>Visit Us</h5>
-                                <p>Avinashi Road, Coimbatore, Tamil Nadu</p>
+                                <p>Next to Lakshmi Mills, Avinashi Road, Coimbatore, Tamil Nadu 641037</p>
                             </div>
                         </div>
                     </div>
                     <div class="map-container">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d15665.485123456789!2d76.9558!3d11.0168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f97459b%3A0xa542345678!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62659.8510887103!2d76.92087225820312!3d11.020353400000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f97459b%3A0xa542345678!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1712390000000!5m2!1sen!2sin" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                     </div>
                 </div>
                 <div class="contact-form-wrapper slide-in-right">
-                    <form id="contact-form" class="glass-card">
+                    <form id="contact-form" action="https://formsubmit.co/dd2372449@gmail.com" method="POST" class="glass-card">
+                        <!-- Hidden Honeypot for Spam Protection -->
+                        <input type="text" name="_honey" style="display:none">
+                        <!-- Disable Captcha for smoother experience -->
+                        <input type="hidden" name="_captcha" value="false">
+                        <!-- Redirect to a thank you message -->
+                        <input type="hidden" name="_next" value="https://wrapgodppf.com/thanks.html">
                         <div class="form-group">
                             <label for="name">Full Name</label>
                             <input type="text" id="name" name="name" placeholder="Enter your name" required>
@@ -444,7 +463,22 @@
                             <input type="email" id="email" name="email" placeholder="Enter your email">
                         </div>
                         <div class="form-group">
-                            <label for="message">Car Model & Requirement</label>
+                            <label for="vehicle">Vehicle Model</label>
+                            <input type="text" id="vehicle" name="vehicle" placeholder="e.g. BMW M4" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Select Service</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Select Series</option>
+                                <option value="aura">AURA Series (5-Year)</option>
+                                <option value="centurion">CENTURION Series (8-Year)</option>
+                                <option value="demigod">DEMIGOD Series (10-Year)</option>
+                                <option value="immortal">IMMORTAL Series (Lifetime)</option>
+                                <option value="other">Other Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Any Special Requirements?</label>
                             <textarea id="message" name="message" rows="4" placeholder="Tell us about your car and protection needs" required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-block">Get Free Quote</button>
@@ -459,25 +493,25 @@
         <div class="container text-center">
             <div class="footer-logo">
                 <a href="#home">
-                    <img src="images/logo.png" alt="Wrap God PPF Logo" class="logo-img" style="margin: 0 auto;">
+                    <img src="images/logo_final.png" alt="Wrap God PPF Logo" class="logo-img" style="margin: 0 auto;">
                     <span class="tagline" style="display: block; margin-top: 5px;">Invisible Protection. Unmatched Perfection.</span>
                 </a>
             </div>
             <p>Premium Paint Protection Film Services in Coimbatore. Excellence in every detail.</p>
             <ul class="social-icons">
                 <li><a href="#"><i class="fab fa-facebook"></i></a></li>
-                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="https://www.instagram.com/wrapgodppf?utm_source=qr&igsh=b3JlZTN0a3phcHRn" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
                 <li><a href="#"><i class="fab fa-twitter"></i></a></li>
                 <li><a href="#"><i class="fab fa-youtube"></i></a></li>
             </ul>
             <div class="footer-bottom">
-                <p>&copy; 2026 PPF Coimbatore. All rights reserved.</p>
+                <p>&copy; <span id="current-year"></span> PPF Coimbatore. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/918531007766" class="whatsapp-float" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -491,9 +525,15 @@
         </div>
     </div>
 
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
     <script src="script.js" defer></script>
 </body>
 </html>
